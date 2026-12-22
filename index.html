@@ -37,7 +37,16 @@
     <ul class="nav-links">
       <li><a href="#hero">Home</a></li>
       <li class="nav-divider" aria-hidden="true">|</li>
-      <li><a href="#technology">Technology</a></li>
+      <li class="nav-dropdown">
+        <a href="#technology" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Technology <span class="nav-caret">&#9662;</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="#technology">Overview</a></li>
+          <li><a href="#f1r3lang">f1r3lang</a></li>
+          <li><a href="#ign1t10n">ign1t10n</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#horizon">On the Horizon</a></li>
+        </ul>
+      </li>
       <li class="nav-divider" aria-hidden="true">|</li>
       <li class="nav-dropdown">
         <a href="#developers" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Solutions <span class="nav-caret">&#9662;</span></a>
@@ -51,6 +60,7 @@
       <li class="nav-dropdown">
         <a href="#blog" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Research <span class="nav-caret">&#9662;</span></a>
         <ul class="nav-dropdown-menu">
+          <li><a href="#finding-mind">Finding Mind</a></li>
           <li><a href="#blog">Blog</a></li>
           <li><a href="#white-papers">White Papers</a></li>
           <li><a href="#brain-candy">Brain Candy</a></li>
@@ -71,12 +81,18 @@
   <div class="mobile-menu-panel" id="mobileMenuOverlay" aria-hidden="true">
     <div class="mobile-menu">
       <a href="#hero">Home</a>
-      <a href="#technology">Technology</a>
+      <span class="mobile-section-label">Technology</span>
+      <a href="#technology">Overview</a>
+      <a href="#f1r3lang">f1r3lang</a>
+      <a href="#ign1t10n">ign1t10n</a>
+      <a href="#applications">Applications</a>
+      <a href="#horizon">On the Horizon</a>
       <span class="mobile-section-label">Solutions</span>
       <a href="#developers">Developers</a>
       <a href="#clients">Clients</a>
       <a href="#partners">Partners</a>
       <span class="mobile-section-label">Research</span>
+      <a href="#finding-mind">Finding Mind</a>
       <a href="#blog">Blog</a>
       <a href="#white-papers">White Papers</a>
       <a href="#brain-candy">Brain Candy</a>
@@ -256,6 +272,60 @@
   </div>
 </section>
 
+<!-- ============ F1R3LANG (added 2026-12-22) ============ -->
+<section id="f1r3lang" class="section section-page">
+  <div class="label fade-in">The language</div>
+  <h2 class="fly-in-header">f1r3lang: the query that acts</h2>
+  <p class="section-intro fade-in delay-1">f1r3lang is the concurrent language of the F1R3FLY execution layer and the heir to Rholang. It starts from the query shape developers have written for fifty years, SELECT, FROM, WHERE, and adds the word that was missing: DO. Every program is processes passing messages on channels, parallel by default and deterministic in consensus.</p>
+
+  <div class="text-grid--two">
+    <pre class="code-sample animate-in from-left delay-1" aria-label="A f1r3lang receive with a where clause"><code><span class="c">-- the query you already write:</span>
+<span class="c">-- SELECT spec FROM prey WHERE chi(spec)</span>
+
+<span class="c">// the same query in f1r3lang, with a DO</span>
+<span class="k">for</span>( @spec &lt;- prey <span class="k">where</span> Chi(spec) ) {
+  Break!(spec)
+}</code></pre>
+    <div class="animate-in from-right delay-2">
+      <h3>The name spells the calculus</h3>
+      <p>The wordmark is drawn <strong>f1r3|@ng</strong>. The bar is parallel composition, the operator that runs processes concurrently. The at-sign is quotation, the operator that turns a process into a name. Everything else in the language is assembled from those two.</p>
+      <h3>Contracts that can ask a model</h3>
+      <p>A contract can query an AI model in the middle of its execution, hosted or local, and hand the answer to the next process. The runtime caches the response when the contract runs and replays it during consensus, so every node agrees on what was said.</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card animate-in from-left delay-1">
+      <div class="label">Transactions leave receipts</div>
+      <h3>A reader meets a writer on a channel, and that meeting is the transaction.</h3>
+      <p>Atomicity needs no engine underneath. A commit among several parties is one operator, <code>&amp;</code>, and a condition that fails consumes nothing, so there is nothing to roll back.</p>
+      <p>Names made with <code>new</code> cannot be forged, which makes capability security part of the grammar.</p>
+    </div>
+
+    <div class="card animate-in from-bottom delay-2">
+      <div class="label">Data with its own laws</div>
+      <h3>A data definition sublanguage with a real module system.</h3>
+      <p>Declare a theory, with its types, its equations and its rewrites, install it on a shard, and channels become typed and statically checked.</p>
+      <p>Rholang itself appears as one theory among others, written in the same declarations a developer would use for an invoice format.</p>
+    </div>
+
+    <div class="card animate-in from-right delay-3">
+      <div class="label">One text, three readings</div>
+      <h3>A graded where clause answers with a value instead of a verdict.</h3>
+      <p>The same program then reads as code that commits transactions, as a stochastic simulation of a population of itself, and as a learning rule.</p>
+      <p>This is the active research front. f1r3lang.ai keeps a dated account of what runs on a node today and what is still design.</p>
+    </div>
+  </div>
+
+  <div class="link-bar">
+    <a href="https://f1r3lang.ai" target="_blank" rel="noopener" class="gradient-btn btn-developer">Visit f1r3lang.ai</a>
+    <a href="https://f1r3lang.ai/get-started.html" target="_blank" rel="noopener" class="arrow-link">&rarr; Get started</a>
+    <a href="https://f1r3lang.ai/language.html" target="_blank" rel="noopener" class="arrow-link">&rarr; Tour the language</a>
+    <a href="https://f1r3lang.ai/developers.html" target="_blank" rel="noopener" class="arrow-link">&rarr; f1r3lang for the Working Software Developer</a>
+    <a href="https://f1r3lang.ai/agents.html" target="_blank" rel="noopener" class="arrow-link">&rarr; For AI agents</a>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <div class="section-band neutral">
   <section class="section faq-unified">
@@ -267,6 +337,14 @@
       <div class="faq-answer-accordion" id="faq-answer-1">
         <p>Rholang is a concurrent smart contract language based on the rho-calculus, a formal model for communicating processes. Instead of mutating global variables, Rholang contracts send and receive messages over channels.</p>
         <p>This makes them naturally parallelizable and easier to reason about, which is a core ingredient of F1R3FLY's concurrent execution.</p>
+      </div>
+    </div>
+
+    <div class="faq-accordion-item">
+      <h3 class="faq-question-heading"><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-16">What is f1r3lang, and how does it relate to Rholang?<span class="faq-icon" aria-hidden="true">+</span></button></h3>
+      <div class="faq-answer-accordion" id="faq-answer-16">
+        <p>f1r3lang is the successor to Rholang and the language of the F1R3FLY execution layer from here on. It inherits the core of its control flow from Rholang, so sends, receives, joins and contracts carry over.</p>
+        <p>The inheritance is not an equivalence. f1r3lang adds a data definition sublanguage with a module system, and where clauses that can be graded, which changes what a program can mean. See <a href="https://f1r3lang.ai" target="_blank" rel="noopener" class="arrow-link">f1r3lang.ai</a> for the language tour and current status.</p>
       </div>
     </div>
 
@@ -390,6 +468,129 @@
   </section>
 </div>
 
+<!-- ============ IGN1T10N (added 2026-12-22) ============ -->
+<section id="ign1t10n" class="section section-page">
+  <div class="label fade-in">Start here</div>
+  <h2 class="fly-in-header">ign1t10n: a F1R3FLY shard on your Mac, in one install</h2>
+  <p class="section-intro fade-in delay-1">ign1t10n is the macOS installer for a local F1R3FLY shard. One package gives you a working network on your own machine: validators, an observer, a funded wallet, and the F1R3Gaze browser already pointed at them.</p>
+
+  <div class="text-grid">
+    <div class="animate-in from-left delay-1">
+      <h3>What the installer does</h3>
+      <ul>
+        <li>Installs F1R3Gaze and ign1t10n from a single package.</li>
+        <li>Asks at first launch how many validators to run, from 2 to 10, and whether to bundle Embers.</li>
+        <li>Generates fresh keys and performs a genesis that funds your F1R3Gaze wallet.</li>
+      </ul>
+    </div>
+    <div class="animate-in from-bottom delay-2">
+      <h3>What you end up with</h3>
+      <ul>
+        <li>A bootstrap node, your validators, an observer and Embers, all running on 127.0.0.1.</li>
+        <li>A menu-bar item that shows the health of the shard.</li>
+        <li>Controls to resize the shard, fund wallets, reset, or uninstall.</li>
+      </ul>
+    </div>
+    <div class="animate-in from-right delay-3">
+      <h3>What you need</h3>
+      <ul>
+        <li>A Mac with Apple silicon.</li>
+        <li>macOS 13 or later.</li>
+      </ul>
+      <p>The specification, implementation notes and build instructions are in the repository.</p>
+    </div>
+  </div>
+
+  <div class="link-bar">
+    <a href="https://github.com/F1R3FLY-io/ign1t10n" target="_blank" rel="noopener" class="gradient-btn btn-developer">ign1t10n on GitHub</a>
+    <a href="https://github.com/F1R3FLY-io/f1r3node-rust" target="_blank" rel="noopener" class="arrow-link">&rarr; f1r3node-rust, the node it installs</a>
+    <a href="https://github.com/F1R3FLY-io/embers" target="_blank" rel="noopener" class="arrow-link">&rarr; Embers</a>
+  </div>
+</section>
+
+<!-- ============ APPLICATIONS (added 2026-12-22) ============ -->
+<section id="applications" class="section section-page">
+  <div class="label fade-in">Built on the shard</div>
+  <h2 class="fly-in-header">Applications</h2>
+  <p class="section-intro fade-in delay-1">Four open-source applications show what a shard is for: a browser, a file system, a social network and a suite of games. Each one uses a shard as its back end.</p>
+
+  <div class="card-grid card-grid--two">
+    <div class="card animate-in from-left delay-1" id="f1r3gaze">
+      <div class="label">Browser &middot; soon to be StarF1R3</div>
+      <h3>F1R3Gaze: a web browser that runs f1r3lang in place of JavaScript</h3>
+      <p>F1R3Gaze renders HTML and CSS as any browser does. Everything a page <em>does</em> is a f1r3lang program running on a native RSpace in the tab. No JavaScript is ever executed.</p>
+      <ul>
+        <li>Pages hold capabilities, not ambient authority.</li>
+        <li>Sites published on a shard are resolved and verified through the shard.</li>
+        <li>A built-in wallet pays for what the browser deploys, after a consent prompt that quotes the cost.</li>
+      </ul>
+      <p>F1R3Gaze will soon be rebranded as <strong>StarF1R3</strong>.</p>
+      <p class="card-links"><a href="https://github.com/F1R3FLY-io/F1R3Gaze" target="_blank" rel="noopener" class="arrow-link">&rarr; F1R3Gaze on GitHub</a></p>
+    </div>
+
+    <div class="card animate-in from-right delay-2" id="f1r3drive">
+      <div class="label">File system</div>
+      <h3>F1R3Drive: mount a shard as a folder</h3>
+      <p>F1R3Drive mounts shard state as a local volume. Open a file, write it, close it, and the bytes land in a file store that is replicated by consensus.</p>
+      <ul>
+        <li>Written in Rust, for macOS and Linux. The Mac build needs no kernel extension.</li>
+        <li>A wallets mode shows balances as files: drag a token from one folder to another to transfer it.</li>
+        <li>An extension mode adds folders encrypted on the client, one per public key.</li>
+      </ul>
+      <p class="card-links"><a href="https://github.com/F1R3FLY-io/f1r3drive-rust" target="_blank" rel="noopener" class="arrow-link">&rarr; f1r3drive-rust on GitHub</a></p>
+    </div>
+
+    <div class="card animate-in from-left delay-3" id="f1r3sky">
+      <div class="label">Social</div>
+      <h3>F1R3Sky: a social network with a shard behind it</h3>
+      <p>F1R3Sky is a fork of the Bluesky social app, client and server, that uses a F1R3FLY shard as its back end.</p>
+      <ul>
+        <li>Wallets are part of the client: create or import one, transfer tokens, and review the transaction history.</li>
+        <li>The same wallet files work in F1R3Gaze.</li>
+        <li>A reference for registration and sign-on by public key that our other applications follow.</li>
+      </ul>
+      <p class="card-links"><a href="https://github.com/F1R3FLY-io/f1r3sky" target="_blank" rel="noopener" class="arrow-link">&rarr; f1r3sky on GitHub</a> <a href="https://github.com/F1R3FLY-io/f1r3sky-backend" target="_blank" rel="noopener" class="arrow-link">&rarr; f1r3sky-backend</a></p>
+    </div>
+
+    <div class="card animate-in from-right delay-4" id="f1r3games">
+      <div class="label">Collective intelligence</div>
+      <h3>F1R3Games: collective intelligence through play</h3>
+      <p>A suite of games for developing and exercising collective intelligence, with every move stored on the shard.</p>
+      <ul>
+        <li><strong>F1R3Pix</strong>: one hexagon each, and a picture to make together.</li>
+        <li><strong>F1R3Beat</strong> and <strong>F1R3Skein</strong>: collective rhythm, and music that evolves under group selection.</li>
+        <li><strong>F1R3Ink</strong> and <strong>F1R3SideChat</strong>: collective sentiment, and stories told by human and AI co-authors.</li>
+        <li>One portal, with a single sign-on, a built-in wallet and a gallery of past plays.</li>
+      </ul>
+      <p class="card-links"><a href="https://github.com/F1R3FLY-io/F1R3Games" target="_blank" rel="noopener" class="arrow-link">&rarr; F1R3Games on GitHub</a> <a href="white-papers/f1r3games-collective-intelligence.html" class="arrow-link">&rarr; Read the white paper</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ON THE HORIZON: Saph1r3 + consensus (added 2026-12-22) ============ -->
+<div class="section-band purple band-anchor" id="horizon">
+  <section class="section">
+    <div class="label">On the horizon</div>
+    <h2 class="fly-in-header">What we are building next</h2>
+    <p class="section-intro">Two lines of work that are not products yet. Both are in the open, and both say plainly how far along they are.</p>
+
+    <div class="text-grid--two">
+      <div class="band-anchor" id="saph1r3">
+        <h3>Saph1r3: a compiler from the rho calculus to the GPU</h3>
+        <p>Saph1r3 is a nascent compiler that takes rho calculus programs to graphics hardware. It works in stages. A program is first translated into rho combinators, a presentation of the calculus with no names in it. The combinators are then laid out as matrices, and a bulk-synchronous matrix machine runs them on the host or on a GPU.</p>
+        <p>The goal is to run whole populations of concurrent processes with linear algebra. The compiler and the matrix machine exist and have tests. The scaling claim is a thesis that still has to be demonstrated.</p>
+        <p class="card-links"><a href="https://github.com/F1R3FLY-io/Saph1r3" target="_blank" rel="noopener" class="arrow-link">&rarr; Saph1r3 on GitHub</a> <a href="https://github.com/F1R3FLY-io/publications/tree/main/rho-combinators" target="_blank" rel="noopener" class="arrow-link">&rarr; The rho combinators papers and specifications</a></p>
+      </div>
+      <div class="band-anchor" id="consensus">
+        <h3>Proof-carrying consensus: the proof is the protocol</h3>
+        <p>A shard should be free to choose the consensus mechanism that suits its domain. That freedom is safe only if each mechanism arrives with evidence that it is correct. Our forthcoming consensus infrastructure starts from Murdoch Gabbay's coalition logic and uses rho calculus terms as witnesses for its formulae. A proof that a protocol is correct then derives the program that runs it, and that program compiles to Rust and plugs into the node.</p>
+        <p>The research notes carry the construction through Paxos and Bracha broadcast, with case studies on Cordial Miners and Snowman. Today's nodes run CBC Casper. The mechanisation, the compiler and the node integration are still to be built.</p>
+        <p class="card-links"><a href="https://github.com/F1R3FLY-io/publications/tree/main/consensus-types" target="_blank" rel="noopener" class="arrow-link">&rarr; consensus-types in the publications repository</a> <a href="https://github.com/F1R3FLY-io/publications/blob/main/consensus-types/consensus-types.pdf" target="_blank" rel="noopener" class="arrow-link">&rarr; From Coalition Logic to Rho Calculus</a> <a href="https://github.com/F1R3FLY-io/publications/blob/main/consensus-types/F1R3FLY_Proof_Carrying_Consensus_Proposal.pdf" target="_blank" rel="noopener" class="arrow-link">&rarr; Proof-Carrying Consensus for F1R3FLY</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ============ DEVELOPERS ============ -->
 <section id="developers" class="section section-page">
   <h2 class="fly-in-header">Developers</h2>
@@ -409,8 +610,8 @@
       <div class="label">Repositories</div>
       <h3>Browse the official F1R3FLY GitHub repositories:</h3>
       <ul>
-        <li>Validator nodes and Rholang tooling</li>
-        <li>Reference applications like FireSky</li>
+        <li>Validator nodes and f1r3lang tooling</li>
+        <li>Applications: F1R3Gaze, F1R3Drive, F1R3Sky and F1R3Games</li>
         <li>Example contracts you can copy, fork, and extend</li>
       </ul>
       <p>Clone the stack, open issues, and contribute fixes or new features.</p>
@@ -714,7 +915,7 @@
       <div>
         <h3>How we work.</h3>
         <p>Distributed team. Async-first. Weekly syncs, public repos, and a bias toward shipping. We pair mathematicians with product thinkers, and give everyone room to go deep on what matters.</p>
-        <p>Our stack spans Rholang, Scala, Docker, and a growing set of AI‑native tooling built on our own platform.</p>
+        <p>Our stack spans Rust, f1r3lang, Docker, and a growing set of AI‑native tooling built on our own platform.</p>
       </div>
       <div>
         <h3>Why it matters.</h3>
@@ -728,6 +929,28 @@
     </div>
   </section>
 </div>
+
+<!-- ============ FINDING MIND (added 2026-12-22) ============ -->
+<section id="finding-mind" class="section section-page">
+  <div class="label fade-in">The book</div>
+  <h2 class="fly-in-header">Finding Mind: The Mortal Scientist and the Ecology of Thought</h2>
+
+  <div class="feature-split">
+    <a href="https://findingmind.io" target="_blank" rel="noopener" class="feature-image animate-in from-left delay-1">
+      <picture><source srcset="images/finding-mind.webp" type="image/webp"><img src="images/finding-mind.jpg" alt="Stained-glass panel: a host of small winged figures gathered below a red apple on a branch, with a green serpent above them" loading="lazy" width="640" height="851"></picture>
+    </a>
+    <div class="animate-in from-right delay-2">
+      <p class="section-intro">The geologic record holds two transitions that nobody has explained: an Earth without life became an Earth with life, and an Earth without mind became an Earth with mind. <em>Finding Mind</em>, by Lucius Gregory Meredith, argues that they are one event. It is neither a miracle nor an accident. It is a fixed point of computation, reached through reflection, at the moment a process can quote itself and read itself back.</p>
+      <p class="section-intro">The book is shaped like a magic trick, in three acts: the Pledge, the Turn and the Prestige. Along the way it follows its construction down to the machine: RSpace, the store behind the F1R3FLY node, the rho combinators, and the GPU pathway that Saph1r3 is opening.</p>
+      <p class="section-intro">It is a working draft, and it is free to read online.</p>
+      <div class="link-bar">
+        <a href="https://findingmind.io" target="_blank" rel="noopener" class="gradient-btn btn-neutral">Read at findingmind.io</a>
+        <a href="https://www.youtube.com/watch?v=CtB5RRPFzZA" target="_blank" rel="noopener" class="arrow-link">&rarr; Watch Part I: The Pledge</a>
+        <a href="#blog" class="arrow-link">&rarr; The Finding Mind essays</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ BLOG ============ -->
 <section id="blog" class="section section-page">
@@ -779,9 +1002,57 @@
 <!-- ============ BRAIN CANDY ============ -->
 <section id="brain-candy" class="section section-page">
   <h2 class="fly-in-header">Brain Candy</h2>
-  <p class="section-intro fade-in delay-1">Interactive explorations at the intersection of mathematics, music, computation, and perception — where the ideas behind F1R3FLY's technology meet art.</p>
+  <p class="section-intro fade-in delay-1">Explorations at the intersection of mathematics, music, games, and computation, where the ideas behind F1R3FLY's technology meet art. Some are interactive. Others are research notes from our publications repository, chosen because they are fun.</p>
 
   <div class="card-grid" id="brainCandyGrid">
+
+    <a class="blog-parent blog-link-card" href="https://github.com/F1R3FLY-io/publications/blob/main/Galois/adjoining-names.pdf" target="_blank" rel="noopener">
+      <span class="blog-tag blog-tag-comp">Algebra &amp; Names</span>
+      <h3>Adjoining Names: Galois Theory for the Rho Calculus</h3>
+      <p class="blog-parent-desc">In the rho calculus every name is a quoted process, so some equations between names have no solution, much as no rational number squares to 2. As with &radic;2, a solution can be adjoined. The new roots are permuted by a group that fixes the base calculus, and that gives a reading of <em>new</em>: a fresh name cannot be forged because the grammar it was adjoined to cannot reach it.</p>
+      <span class="blog-parent-date">Dec 2026</span>
+      <span class="blog-read-more">Read the note &#x2192;</span>
+    </a>
+
+    <a class="blog-parent blog-link-card" href="https://github.com/F1R3FLY-io/publications/blob/main/f1r3score/score-calculus.pdf" target="_blank" rel="noopener">
+      <span class="blog-tag blog-tag-comp">Math &amp; Music</span>
+      <h3>Scores as Processes</h3>
+      <p class="blog-parent-desc">Conventional notation writes down one performance. Here a score is a process and a performance is a run of it. Every communication sounds exactly one note. Melody comes from interaction at parallel composition, harmony from independence, and choice from contention, so call and response, traded phrases and interlocking parts are written directly as who is listening to whom.</p>
+      <span class="blog-parent-date">Sep 2026</span>
+      <span class="blog-read-more">Read the note &#x2192;</span>
+    </a>
+
+    <a class="blog-parent blog-link-card" href="https://github.com/F1R3FLY-io/publications/blob/main/q-chess/qchess-note.pdf" target="_blank" rel="noopener">
+      <span class="blog-tag blog-tag-ai">Games &amp; Quantum</span>
+      <h3>Measurement as a Move: a Quantum Chess Variant</h3>
+      <p class="blog-parent-desc">A player may play a superposition of a bounded number of classical moves, or spend a whole turn forcing a measurement of the board. The opponent supplies the answer, so the game stays free of chance. Under an optional phase layer, interference gets an unusually legible reading: it deletes items from the menu.</p>
+      <span class="blog-parent-date">Sep 2026</span>
+      <span class="blog-read-more">Read the note &#x2192;</span>
+    </a>
+
+    <a class="blog-parent blog-link-card" href="https://github.com/F1R3FLY-io/publications/blob/main/radical-fault-tolerance/main.pdf" target="_blank" rel="noopener">
+      <span class="blog-tag blog-tag-dev">Concurrency</span>
+      <h3>Radical Fault Tolerance: the Square Root of a Process</h3>
+      <p class="blog-parent-desc">The square root of a process <em>P</em> is a process &radic;<em>P</em> such that &radic;<em>P</em>&nbsp;|&nbsp;&radic;<em>P</em> behaves like <em>P</em>. Exact roots are governed by divisibility, so almost no process has one. The naive root breaks wherever there is a race, and the repair is an arbiter that makes every copy decide alike. That arbiter is what consensus supplies.</p>
+      <span class="blog-parent-date">Aug 2026</span>
+      <span class="blog-read-more">Read the note &#x2192;</span>
+    </a>
+
+    <a class="blog-parent blog-link-card" href="https://github.com/F1R3FLY-io/publications/blob/main/knots-as-cost-accounted-processes/knots-note.pdf" target="_blank" rel="noopener">
+      <span class="blog-tag blog-tag-phil">Topology</span>
+      <h3>Knots as Processes</h3>
+      <p class="blog-parent-desc">Encode a knot diagram as a network of concurrent processes. Each crossing is a gate: the over-strand passes a signal straight through and leaves a private latch, and the under-strand waits for both. Chirality is nothing more than which strand makes the latch. The note sketches a proof that the encoding is invariant under the Reidemeister moves, up to weak bisimulation.</p>
+      <span class="blog-parent-date">Jul 2026</span>
+      <span class="blog-read-more">Read the note &#x2192;</span>
+    </a>
+
+    <a class="blog-parent blog-link-card" href="https://github.com/F1R3FLY-io/publications/blob/main/finite-geometries/geometry-note.pdf" target="_blank" rel="noopener">
+      <span class="blog-tag blog-tag-phil">Geometry</span>
+      <h3>The Point as Redex: Finite Geometries as Processes</h3>
+      <p class="blog-parent-desc">The Fano plane, encoded so that lines are processes and a point has no term of its own. A point exists only as the set of communications that the lines through it make possible. Three or more lines through one point force mixed choice into the calculus, and knots turn out to be the degenerate case where no such conflict arises.</p>
+      <span class="blog-parent-date">Jul 2026</span>
+      <span class="blog-read-more">Read the note &#x2192;</span>
+    </a>
 
     <a class="blog-parent blog-link-card" href="brain-candy/thompson-microtonal.html">
       <span class="blog-tag blog-tag-comp">Math &amp; Music</span>
@@ -809,7 +1080,7 @@
 
   </div>
 
-  <p class="fade-in delay-2" style="color:var(--color-text-faint); font-size:14px; margin-top:30px; font-style:italic;">More explorations coming soon — process calculi visualizations, generative music from the rho calculus, and interactive category theory.</p>
+  <p class="fade-in delay-2" style="color:var(--color-text-faint); font-size:14px; margin-top:30px; font-style:italic;">There is more where these came from. Books, papers and working notes live in the <a href="https://github.com/F1R3FLY-io/publications" target="_blank" rel="noopener" class="arrow-link">F1R3FLY publications repository</a>.</p>
 </section>
 
 <!-- ============ WHITE PAPERS ============ -->

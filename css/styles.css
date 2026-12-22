@@ -1530,3 +1530,96 @@ button:focus-visible,
   body { background: #fff; color: #000; }
   .section-band { background: #f5f5f5 !important; }
 }
+
+
+/* ============================================
+   PRODUCT + RESEARCH SECTIONS (added 2026-12-22)
+   f1r3lang, ign1t10n, Applications, On the Horizon, Finding Mind
+   ============================================ */
+
+/* Anchors that live on a band or inside one: clear the fixed nav. */
+.band-anchor { scroll-margin-top: var(--nav-height); }
+
+/* Text links with a leading arrow, in the accent colour. */
+.arrow-link {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+.arrow-link:hover,
+.arrow-link:focus-visible { opacity: 0.8; text-decoration: underline; }
+
+/* A row of one button and a few arrow links under a section. */
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: var(--space-lg);
+}
+
+/* Links at the foot of a card or a band column. */
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+.text-grid--two .card-links { margin-top: var(--space-sm); }
+
+/* Body copy in the two-column grid matches card copy. */
+.text-grid--two p {
+  font-size: 16px;
+  line-height: var(--leading-body);
+  margin-bottom: 12px;
+}
+.text-grid--two h3 { font-size: 16px; font-weight: 700; }
+.text-grid--two h3:not(:first-child) { margin-top: var(--space-md); }
+.text-grid p { font-size: 16px; line-height: var(--leading-body); }
+
+/* Inline code and the one code sample. */
+.card code,
+.faq-answer-accordion code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--color-highlight);
+}
+.code-sample {
+  margin: 0;
+  padding: 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-card-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text);
+  overflow-x: auto;
+  align-self: start;
+  min-width: 0;
+}
+.code-sample .c { color: rgba(255, 255, 255, 0.6); }
+.code-sample .k { color: var(--color-highlight); }
+
+/* Picture beside text (Finding Mind). */
+.feature-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--body-to-content);
+  align-items: start;
+}
+.feature-image { display: block; max-width: 320px; }
+.feature-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+}
+
+@media (min-width: 768px) {
+  .feature-split { grid-template-columns: minmax(220px, 320px) 1fr; gap: 50px; }
+  /* Four application cards sit two by two at every wide size. */
+  .card-grid.card-grid--two { grid-template-columns: repeat(2, 1fr); }
+}
