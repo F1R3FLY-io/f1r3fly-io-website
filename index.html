@@ -45,6 +45,7 @@
         <ul class="nav-dropdown-menu">
           <li><a href="#technology">Overview</a></li>
           <li><a href="#f1r3lang">f1r3lang</a></li>
+          <li><a href="#security">Security</a></li>
           <li><a href="#ign1t10n">ign1t10n</a></li>
           <li><a href="#applications">Applications</a></li>
           <li><a href="#horizon">On the Horizon</a></li>
@@ -88,6 +89,7 @@
       <span class="mobile-section-label">Technology</span>
       <a href="#technology">Overview</a>
       <a href="#f1r3lang">f1r3lang</a>
+      <a href="#security">Security</a>
       <a href="#ign1t10n">ign1t10n</a>
       <a href="#applications">Applications</a>
       <a href="#horizon">On the Horizon</a>
@@ -328,6 +330,112 @@
     <a href="https://f1r3lang.ai/language.html" target="_blank" rel="noopener" class="arrow-link">&rarr; Tour the language</a>
     <a href="https://f1r3lang.ai/developers.html" target="_blank" rel="noopener" class="arrow-link">&rarr; f1r3lang for the Working Software Developer</a>
     <a href="https://f1r3lang.ai/agents.html" target="_blank" rel="noopener" class="arrow-link">&rarr; For AI agents</a>
+  </div>
+</section>
+
+<!-- ============ SECURITY (added 2026-12-22; from the board security deck, publications/business-case) ============ -->
+<section id="security" class="section section-page">
+  <div class="label fade-in">Security</div>
+  <h2 class="fly-in-header">Access by key, not by identity</h2>
+  <p class="section-intro fade-in delay-1">Most systems grant access by identity. They establish who is asking, then look that identity up on a list, and an attacker who steals the identity inherits everything on the list. F1R3FLY grants access by capability: a reference to one specific resource that cannot be forged. In f1r3lang a capability is a channel. Code that does not hold the channel has no way to address the resource at all.</p>
+
+  <div class="text-grid--two">
+    <div class="animate-in from-left delay-1">
+      <div class="label">Access lists today</div>
+      <h3>Authority follows identity</h3>
+      <p>A login carries every privilege its role allows, whether or not the task in hand needs them. One stolen credential, or one service tricked into acting for the wrong caller, can be worked upward toward an administrator account. AI now does that work at machine speed.</p>
+    </div>
+    <div class="animate-in from-right delay-2">
+      <div class="label">F1R3FLY</div>
+      <h3>Authority follows the key</h3>
+      <p>Think of a valet key: it starts the car and does not open the trunk. Each key opens one thing, can be cut down further before it is handed on, and stops working when its allowance is spent. There is no administrator account to reach.</p>
+    </div>
+  </div>
+
+  <h3 class="sec-heading fade-in">One mechanism does three jobs</h3>
+  <div class="card-grid" style="margin-top:var(--space-sm);">
+    <div class="card animate-in from-left delay-1">
+      <div class="label">Capabilities are channels</div>
+      <p>Every record, query endpoint, compute budget and AI agent sits behind a channel, and holding the channel is the permission. Nothing is reachable by name alone, so there is no access list to misconfigure and no path for escalating authority.</p>
+    </div>
+    <div class="card animate-in from-bottom delay-2">
+      <div class="label">Tokens narrow them</div>
+      <p>A delegated capability is wrapped with tokens that set what the holder may do, how much and for how long. Every use spends tokens and is recorded on the shard. When the tokens run out the authority ends, and the record is the audit trail.</p>
+    </div>
+    <div class="card animate-in from-right delay-3">
+      <div class="label">Code is checked first</div>
+      <p>A channel can require that code arriving on it satisfies a stated property. The checker is generated from the language definition and examines how the code is built and how it can behave. Code that fails is not released to run.</p>
+    </div>
+  </div>
+
+  <h3 class="sec-heading fade-in">How an access-list breach escalates</h3>
+  <p class="sec-sub fade-in">Authority lives on a list, so whoever becomes the identity gets the list.</p>
+  <div class="sec-figure fade-in">
+    <div class="sec-scroll"><svg viewBox="0 0 600 296" role="img" aria-labelledby="secA-t" class="sec-svg"><title id="secA-t">An attacker takes one login, inherits the staff role on the access list, tricks a service and reaches the administrator role. Every resource, and the access list itself, becomes reachable.</title><defs><marker id="sa-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F3D630"/></marker><marker id="sa-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3FA9F5"/></marker><marker id="sa-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,0.62)"/></marker></defs><rect x="8" y="132" width="72" height="30" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="44.0" y="151.0" text-anchor="middle" fill="#fff">Attacker</text><rect x="118" y="125" width="96" height="44" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="166.0" y="144.0" text-anchor="middle" fill="#fff">One login</text><text x="166.0" y="158.0" text-anchor="middle" fill="rgba(255,255,255,0.62)">reset by phone</text><polyline points="80,147 117,147" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><circle cx="99" cy="147" r="9" fill="#000" stroke="#F3D630" stroke-width="1.3"/><text x="99" y="151" text-anchor="middle" fill="#F3D630" font-weight="700">1</text><rect x="252" y="62" width="124" height="172" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="314" y="82" text-anchor="middle" fill="#fff" font-weight="700">Access list</text><text x="314" y="224" text-anchor="middle" fill="rgba(255,255,255,0.62)">who may do what</text><rect x="264" y="94" width="100" height="26" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="314.0" y="111.0" text-anchor="middle" fill="#fff">role: staff</text><rect x="264" y="136" width="100" height="26" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="314.0" y="153.0" text-anchor="middle" fill="#fff">role: service</text><rect x="264" y="178" width="100" height="26" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="314.0" y="195.0" text-anchor="middle" fill="#fff">role: admin</text><polyline points="214,147 240,147 240,107 263,107" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><circle cx="240" cy="127" r="9" fill="#000" stroke="#F3D630" stroke-width="1.3"/><text x="240" y="131" text-anchor="middle" fill="#F3D630" font-weight="700">2</text><polyline points="314,120 314,135" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><circle cx="338" cy="128" r="9" fill="#000" stroke="#F3D630" stroke-width="1.3"/><text x="338" y="132" text-anchor="middle" fill="#F3D630" font-weight="700">3</text><polyline points="314,162 314,177" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><circle cx="338" cy="170" r="9" fill="#000" stroke="#F3D630" stroke-width="1.3"/><text x="338" y="174" text-anchor="middle" fill="#F3D630" font-weight="700">4</text><rect x="432" y="8" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="26.5" text-anchor="middle" fill="#fff">Customer records</text><rect x="432" y="49" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="67.5" text-anchor="middle" fill="#fff">File shares</text><rect x="432" y="90" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="108.5" text-anchor="middle" fill="#fff">Data warehouse</text><rect x="432" y="131" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="149.5" text-anchor="middle" fill="#fff">AI agents</text><rect x="432" y="172" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="190.5" text-anchor="middle" fill="#fff">Payments</text><rect x="432" y="213" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="231.5" text-anchor="middle" fill="#fff">Source code</text><rect x="432" y="254" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="272.5" text-anchor="middle" fill="#fff">The access list itself</text><polyline points="364,107 431,22.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><polyline points="364,107 431,63.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><polyline points="364,149 431,104.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><polyline points="364,149 431,145.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><polyline points="364,191 431,186.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><polyline points="364,191 431,227.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/><polyline points="364,191 431,268.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sa-y)"/></svg></div>
+    <ol class="sec-steps"><li class="yellow"><strong>A credential is taken.</strong> A help-desk reset, a phished password or a leaked key is enough.</li><li class="yellow"><strong>The identity inherits its role.</strong> Every privilege on the list comes with it, needed or not.</li><li class="yellow"><strong>A trusted service is tricked.</strong> It acts with its own broad rights on the attacker's behalf.</li><li class="yellow"><strong>An administrator account is reached.</strong> It can read everything and rewrite the list.</li></ol>
+  </div>
+
+  <h3 class="sec-heading fade-in">The same breach with token-attenuated capabilities</h3>
+  <p class="sec-sub fade-in">Authority is a key that was handed over, so a breach yields only the keys in hand.</p>
+  <div class="sec-figure fade-in">
+    <div class="sec-scroll"><svg viewBox="0 0 614 296" role="img" aria-labelledby="secB-t" class="sec-svg"><title id="secB-t">The data owner hands an AI agent one narrowed key. The agent is breached. The attacker reaches only the one dataset that key opens, within its token budget, and every use is recorded on the shard. The other resources cannot be addressed.</title><defs><marker id="sb-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F3D630"/></marker><marker id="sb-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3FA9F5"/></marker><marker id="sb-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,0.62)"/></marker></defs><rect x="8" y="128" width="92" height="42" rx="4" fill="#000" stroke="#3FA9F5" stroke-width="1.2"/><text x="54.0" y="146.0" text-anchor="middle" fill="#fff">Data owner</text><text x="54.0" y="160.0" text-anchor="middle" fill="rgba(255,255,255,0.62)">holds the keys</text><rect x="214" y="128" width="96" height="42" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="262.0" y="146.0" text-anchor="middle" fill="#fff">AI agent</text><text x="262.0" y="160.0" text-anchor="middle" fill="rgba(255,255,255,0.62)">holds one key</text><polyline points="100,149 213,149" fill="none" stroke="#3FA9F5" stroke-width="1.4" marker-end="url(#sb-s)"/><circle cx="157" cy="149" r="9" fill="#000" stroke="#3FA9F5" stroke-width="1.3"/><text x="157" y="153" text-anchor="middle" fill="#3FA9F5" font-weight="700">1</text><rect x="86" y="30" width="146" height="62" rx="4" fill="#000" stroke="#3FA9F5" stroke-width="1.2"/><text x="97" y="48" fill="#3FA9F5" font-weight="700">Narrowed key</text><text x="97" y="64" fill="#fff">one dataset, read only</text><text x="97" y="80" fill="#fff">500 tokens, 48 hours</text><line x1="157" y1="92" x2="157" y2="139" stroke="#3FA9F5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="222" y="226" width="80" height="30" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="262.0" y="245.0" text-anchor="middle" fill="#fff">Attacker</text><polyline points="262,225 262,171" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sb-y)"/><circle cx="262" cy="199" r="9" fill="#000" stroke="#F3D630" stroke-width="1.3"/><text x="262" y="203" text-anchor="middle" fill="#F3D630" font-weight="700">2</text><rect x="432" y="8" width="160" height="29" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="512.0" y="26.5" text-anchor="middle" fill="rgba(255,255,255,0.62)">Customer records</text><rect x="432" y="49" width="160" height="29" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="512.0" y="67.5" text-anchor="middle" fill="rgba(255,255,255,0.62)">File shares</text><rect x="432" y="90" width="160" height="29" rx="4" fill="#000" stroke="#F3D630" stroke-width="1.2"/><text x="512.0" y="108.5" text-anchor="middle" fill="#fff">Data warehouse</text><rect x="432" y="131" width="160" height="29" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="512.0" y="149.5" text-anchor="middle" fill="rgba(255,255,255,0.62)">AI agents</text><rect x="432" y="172" width="160" height="29" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="512.0" y="190.5" text-anchor="middle" fill="rgba(255,255,255,0.62)">Payments</text><rect x="432" y="213" width="160" height="29" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="512.0" y="231.5" text-anchor="middle" fill="rgba(255,255,255,0.62)">Source code</text><polyline points="310,149 360,149 360,104.5 431,104.5" fill="none" stroke="#F3D630" stroke-width="1.4" marker-end="url(#sb-y)"/><circle cx="360" cy="127" r="9" fill="#000" stroke="#F3D630" stroke-width="1.3"/><text x="360" y="131" text-anchor="middle" fill="#F3D630" font-weight="700">3</text><text x="352" y="52" text-anchor="middle" fill="rgba(255,255,255,0.62)">tokens left</text><rect x="326" y="60" width="52" height="9" fill="none" stroke="rgba(255,255,255,0.32)"/><rect x="326" y="60" width="15" height="9" fill="#3FA9F5"/><circle cx="308" cy="64" r="9" fill="#000" stroke="#3FA9F5" stroke-width="1.3"/><text x="308" y="68" text-anchor="middle" fill="#3FA9F5" font-weight="700">4</text><rect x="432" y="262" width="160" height="29" rx="4" fill="#000" stroke="#3FA9F5" stroke-width="1.2"/><text x="512.0" y="280.5" text-anchor="middle" fill="#fff">Record on the shard</text><polyline points="592,104.5 606,104.5 606,276.5 593,276.5" fill="none" stroke="#3FA9F5" stroke-width="1.4" marker-end="url(#sb-s)"/></svg></div>
+    <ol class="sec-steps"><li class="sky"><strong>The owner hands over a narrowed key.</strong> It names one resource and sets what, how much and for how long.</li><li class="yellow"><strong>The agent is breached.</strong> The attacker gains what the agent held and nothing else.</li><li class="yellow"><strong>One resource is exposed, within limits.</strong> The rest cannot be addressed without their own keys.</li><li class="sky"><strong>The tokens run out.</strong> The authority ends without anyone revoking it, and every use is on the record.</li></ol>
+  </div>
+  <p class="sec-legend fade-in"><span style="color:#F3D630">Yellow</span> marks what the attacker can reach. <span style="color:#3FA9F5">Sky</span> marks authority the owner granted or kept. The scenario is illustrative. In the first picture each step uses authority that already existed and was waiting to be claimed. In the second there is no list to climb and no administrator role.</p>
+
+  <h3 class="sec-heading fade-in">The check before code runs</h3>
+  <p class="sec-sub fade-in">A key limits what code can reach. The logic check limits what it may do with that reach.</p>
+  <div class="sec-scroll fade-in"><svg viewBox="0 0 814 228" role="img" aria-labelledby="secC-t" class="sec-svg sec-svg--wide"><title id="secC-t">Code arrives as a message on a typed channel and meets a checker generated from the language definition. If the stated property holds, the code is released to run. If the check fails or is undecided, it is not released.</title><defs><marker id="sc-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F3D630"/></marker><marker id="sc-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3FA9F5"/></marker><marker id="sc-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,0.62)"/></marker></defs><rect x="8" y="92" width="100" height="44" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="58.0" y="111.0" text-anchor="middle" fill="#fff">Code arrives</text><text x="58.0" y="125.0" text-anchor="middle" fill="rgba(255,255,255,0.62)">as a message</text><rect x="140" y="92" width="180" height="44" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="230.0" y="111.0" text-anchor="middle" fill="#fff">Typed channel</text><text x="230.0" y="125.0" text-anchor="middle" fill="rgba(255,255,255,0.62)">is it in the declared language?</text><rect x="372" y="92" width="160" height="44" rx="4" fill="#000" stroke="#3FA9F5" stroke-width="1.2"/><text x="452.0" y="111.0" text-anchor="middle" fill="#fff">Checker</text><text x="452.0" y="125.0" text-anchor="middle" fill="rgba(255,255,255,0.62)">does it meet the property?</text><rect x="372" y="8" width="160" height="30" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="452.0" y="27.0" text-anchor="middle" fill="#fff">Language definition</text><rect x="372" y="190" width="160" height="30" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="452.0" y="209.0" text-anchor="middle" fill="#fff">Stated property</text><polyline points="108,114 139,114" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><polyline points="320,114 371,114" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><polyline points="452,38 452,91" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><polyline points="452,190 452,137" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><text x="444" y="62" text-anchor="end" fill="rgba(255,255,255,0.62)">generates the logic and the checker</text><text x="444" y="168" text-anchor="end" fill="rgba(255,255,255,0.62)">written in that logic</text><text x="230" y="154" text-anchor="middle" fill="rgba(255,255,255,0.62)">wrong language: refused</text><rect x="576" y="38" width="84" height="28" rx="4" fill="#000" stroke="#3FA9F5" stroke-width="1.2"/><text x="618.0" y="56.0" text-anchor="middle" fill="#fff">Holds</text><rect x="576" y="100" width="84" height="28" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="618.0" y="118.0" text-anchor="middle" fill="#fff">Fails</text><rect x="576" y="162" width="84" height="28" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="618.0" y="180.0" text-anchor="middle" fill="#fff">Undecided</text><rect x="698" y="38" width="108" height="28" rx="4" fill="#000" stroke="#3FA9F5" stroke-width="1.2"/><text x="752.0" y="56.0" text-anchor="middle" fill="#fff">Released to run</text><rect x="698" y="131" width="108" height="28" rx="4" fill="#000" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><text x="752.0" y="149.0" text-anchor="middle" fill="#fff">Not released</text><polyline points="532,104 575,52" fill="none" stroke="#3FA9F5" stroke-width="1.4" marker-end="url(#sc-s)"/><polyline points="532,114 575,114" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><polyline points="532,124 575,176" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><polyline points="660,52 697,52" fill="none" stroke="#3FA9F5" stroke-width="1.4" marker-end="url(#sc-s)"/><polyline points="660,114 697,138" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/><polyline points="660,176 697,152" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.4" marker-end="url(#sc-m)"/></svg></div>
+  <div class="text-grid">
+    <div>
+      <h3>What it examines</h3>
+      <p>Both how the code is built and how it can behave: which channels it uses, what it sends on them, and what it can do next. These are the spatial and behavioral halves of the logic.</p>
+    </div>
+    <div>
+      <h3>What a property looks like</h3>
+      <p>Safety: this data never leaves on that channel. Liveness: a request gets an answer. Security: only this holder can release a payment.</p>
+    </div>
+    <div>
+      <h3>What it does not do</h3>
+      <p>It answers &ldquo;holds&rdquo; only when that is shown. A check that cannot finish within the shard&rsquo;s fixed work budget counts as a refusal. The checker is a first version, now in testing, and it is not yet in production.</p>
+    </div>
+  </div>
+  <p class="sec-legend fade-in">The checker is not written by hand for each language. It is generated from the language&rsquo;s own definition, so the code that runs is the code that was checked.</p>
+
+  <h3 class="sec-heading fade-in">Questions we are asked</h3>
+  <div class="text-grid" style="margin-top:var(--space-sm);">
+    <div>
+      <h3>What happens when a party is breached?</h3>
+      <p>The attacker holds only the keys that party held, each already narrowed and metered. There is no administrator account to climb toward.</p>
+    </div>
+    <div>
+      <h3>How do we govern AI agents?</h3>
+      <p>Hand an agent only the capabilities its task needs, with a token budget. It cannot reach anything else, it stops when the budget is spent, and each action is on the record.</p>
+    </div>
+    <div>
+      <h3>What does the checker add?</h3>
+      <p>You state properties up front, and code is admitted only when it is shown to meet them.</p>
+    </div>
+    <div>
+      <h3>Why now?</h3>
+      <p>AI finds and exploits access-list weaknesses faster than defenders patch them, and every AI agent an enterprise deploys needs credentials. Broad credentials held by agents are the new attack surface.</p>
+    </div>
+    <div>
+      <h3>Why can incumbents not add this?</h3>
+      <p>Cloud identity and database roles assume privileges that exist whether or not a request needs them. Existing deployments depend on that assumption. Removing it means a different product.</p>
+    </div>
+    <div>
+      <h3>Where does it stand today?</h3>
+      <p>Capabilities and token metering are how the node works in customer test networks today. The checker is integrated on a candidate branch and entering soak testing.</p>
+    </div>
+  </div>
+
+  <p class="sec-pledge fade-in">We do not say &ldquo;unhackable.&rdquo; The aim is fewer paths to authority, a bounded loss when a party is breached, and a check made before execution.</p>
+
+  <div class="link-bar">
+    <a href="#contact" class="gradient-btn btn-client">Talk to us about a pilot</a>
+    <a href="#f1r3lang" class="arrow-link">&rarr; Channels and names in f1r3lang</a>
+    <a href="#agents" class="arrow-link">&rarr; For agents</a>
   </div>
 </section>
 

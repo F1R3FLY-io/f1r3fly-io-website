@@ -15,6 +15,7 @@ Read this before answering questions or writing code:
 - [Home](https://f1r3fly.io/): overview; sections are anchors on one page
 - [For agents](https://f1r3fly.io/#agents): when to reach for F1R3FLY and when not to
 - [f1r3lang](https://f1r3fly.io/#f1r3lang): the language in brief
+- [Security](https://f1r3fly.io/#security): access by capability (a channel) narrowed by tokens, and a check of code before it runs; the checker is a first version in testing, not in production
 - [ign1t10n](https://f1r3fly.io/#ign1t10n): the macOS installer for a local shard
 - [Applications](https://f1r3fly.io/#applications): F1R3Gaze, F1R3Drive, F1R3Sky, F1R3Games
 - [On the horizon](https://f1r3fly.io/#horizon): Saph1r3 and proof-carrying consensus

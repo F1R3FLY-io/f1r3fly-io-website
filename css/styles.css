@@ -1668,3 +1668,41 @@ button:focus-visible,
   .agent-row--head p { font-weight: 700; }
   .agent-row--head + .agent-row { border-top: 1px dashed var(--color-border); }
 }
+
+/* --- Security section (added 2026-12-22) --- */
+.sec-heading { margin-top: var(--space-xl); font-size: 1.35rem; font-weight: 400; }
+.sec-sub { color: var(--color-highlight); font-weight: 700; font-size: 16px; margin-bottom: var(--space-md); }
+.sec-legend { color: rgba(255, 255, 255, 0.7); font-size: 15px; line-height: var(--leading-body); margin-top: var(--space-sm); }
+.sec-pledge {
+  margin-top: var(--space-xl);
+  padding: 18px 22px;
+  border-left: 3px solid var(--color-highlight);
+  font-size: 18px;
+  line-height: var(--leading-body);
+}
+.sec-figure { display: grid; grid-template-columns: 1fr; gap: var(--space-md); align-items: center; }
+.sec-scroll { overflow-x: auto; }
+.sec-svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+.sec-svg--wide { min-width: 720px; max-width: 980px; }
+.sec-steps { list-style: none; counter-reset: sec; padding: 0; margin: 0; font-size: 16px; line-height: var(--leading-body); }
+.sec-steps li { counter-increment: sec; position: relative; padding-left: 34px; margin-bottom: 14px; }
+.sec-steps li::before {
+  content: counter(sec);
+  position: absolute; left: 0; top: 2px;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--color-highlight); color: var(--color-highlight);
+  font-size: 13px; font-weight: 700; line-height: 20px; text-align: center;
+}
+.sec-steps li.sky::before { border-color: var(--color-accent); color: var(--color-accent); }
+#security .text-grid--two .label { margin-bottom: 6px; }
+
+@media (min-width: 1024px) {
+  .sec-figure { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 50px; }
+}
