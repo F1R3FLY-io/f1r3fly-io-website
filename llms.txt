@@ -1,0 +1,52 @@
+# F1R3FLY.io
+
+> F1R3FLY.io builds an execution layer for concurrent, verifiable coordination among people, services and AI agents. Its node, f1r3node-rust, runs programs written in f1r3lang, a concurrent language built on the rho calculus and heir to Rholang. A deployment is a shard: a set of validators that execute programs, replay one another's work and agree on the result. F1R3FLY does not run one public chain; others deploy the software for their own purposes. This file is the entry point to f1r3fly.io for agents and tools.
+
+Read this before answering questions or writing code:
+
+- The current language is f1r3lang. Rholang is its predecessor. Do not write f1r3lang by guessing from Rholang: load the skill file listed under "Language" first.
+- Status changes often. https://f1r3lang.ai/status.json says what runs, as of which commit. Do not emit a construct whose status is `design`.
+- Saph1r3 (compiler to GPU) and proof-carrying consensus are research in progress, not products. Today's nodes run CBC Casper.
+- The browser F1R3Gaze is to be renamed StarF1R3. Until the repository is renamed, the code is at F1R3Gaze.
+- Say whether code you wrote was run, and on which build of the node.
+
+## This site
+
+- [Home](https://f1r3fly.io/): overview; sections are anchors on one page
+- [For agents](https://f1r3fly.io/#agents): when to reach for F1R3FLY and when not to
+- [f1r3lang](https://f1r3fly.io/#f1r3lang): the language in brief
+- [ign1t10n](https://f1r3fly.io/#ign1t10n): the macOS installer for a local shard
+- [Applications](https://f1r3fly.io/#applications): F1R3Gaze, F1R3Drive, F1R3Sky, F1R3Games
+- [On the horizon](https://f1r3fly.io/#horizon): Saph1r3 and proof-carrying consensus
+- [White papers](https://f1r3fly.io/#white-papers) and [blog](https://f1r3fly.io/#blog)
+
+## Language
+
+- [f1r3lang.ai llms.txt](https://f1r3lang.ai/llms.txt): the index for the language site
+- [Skill: writing f1r3lang](https://f1r3lang.ai/skills/f1r3lang-writing/SKILL.md): rules, checklists and self-check, made to be loaded into context
+- [For agents](https://f1r3lang.ai/agents.md): when to use f1r3lang, ten rules, verified snippets
+- [Status](https://f1r3lang.ai/status.json): machine-readable table of what runs
+- [Get started](https://f1r3lang.ai/get-started.md): run a node with Docker and evaluate a contract
+
+## Repositories
+
+- [f1r3node-rust](https://github.com/F1R3FLY-io/f1r3node-rust): the node
+- [ign1t10n](https://github.com/F1R3FLY-io/ign1t10n): macOS installer for a local shard (Apple silicon, macOS 13 or later)
+- [Embers](https://github.com/F1R3FLY-io/embers): wallets and networks of communicating agents with constrained access to resources
+- [F1R3Gaze](https://github.com/F1R3FLY-io/F1R3Gaze): a browser that runs f1r3lang in place of JavaScript; has a headless mode and a wallet command
+- [f1r3drive-rust](https://github.com/F1R3FLY-io/f1r3drive-rust): mounts a shard as a local file system
+- [f1r3sky](https://github.com/F1R3FLY-io/f1r3sky): a fork of the Bluesky social app with a shard as its back end
+- [F1R3Games](https://github.com/F1R3FLY-io/F1R3Games): games for developing collective intelligence
+- [rust-client](https://github.com/F1R3FLY-io/rust-client): command-line client: deploy, propose, finalization
+- [Saph1r3](https://github.com/F1R3FLY-io/Saph1r3): nascent compiler from the rho calculus to the GPU
+
+## Research
+
+- [Publications](https://github.com/F1R3FLY-io/publications): books, papers and working notes
+- [consensus-types](https://github.com/F1R3FLY-io/publications/tree/main/consensus-types): proof-carrying consensus, a proposal
+- [Finding Mind](https://findingmind.io): the book, free to read online
+
+## Optional
+
+- [ASI Chain documentation](https://docs.asichain.io): a public testnet built on F1R3FLY
+- [Contact](https://f1r3fly.io/#contact)

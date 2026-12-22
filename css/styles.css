@@ -1623,3 +1623,48 @@ button:focus-visible,
   /* Four application cards sit two by two at every wide size. */
   .card-grid.card-grid--two { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* --- For Agents section (added 2026-12-22) --- */
+.agent-list {
+  font-size: 16px;
+  line-height: var(--leading-body);
+  padding-left: 20px;
+  list-style: disc;
+}
+.agent-list li { margin-bottom: var(--space-xs); }
+.agent-list code,
+.agent-table code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+.agent-table code { color: var(--color-highlight); }
+.agent-table-title { margin-top: var(--space-lg); font-size: 16px; font-weight: 700; }
+.agent-table {
+  margin-top: var(--space-sm);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius);
+}
+.agent-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 14px 20px;
+  border-top: 1px dashed var(--color-border);
+}
+.agent-row:first-child,
+.agent-row--head + .agent-row { border-top: none; }
+.agent-row p { font-size: 16px; line-height: var(--leading-body); margin: 0; }
+.agent-task { font-weight: 700; }
+.agent-row--head { display: none; }
+
+@media (min-width: 768px) {
+  .agent-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
+  .agent-row--head {
+    display: grid;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--color-highlight);
+  }
+  .agent-row--head p { font-weight: 700; }
+  .agent-row--head + .agent-row { border-top: 1px dashed var(--color-border); }
+}
